@@ -1,0 +1,84 @@
+   <!DOCTYPE html>
+   <html lang="en">
+   <head>
+       <meta charset="UTF-8">
+       <meta name="viewport" content="width=device-width, initial-scale=1.0">
+       <title>The Mask and the Mirror</title>
+       <style>
+           /* Basic CSS with accessibility in mind */
+           body { font-family: 'Open Sans', sans-serif; margin: 0; padding: 0; background-color: #e0f2f1; color: #333; }
+           header { background-color: #4CAF50; color: white; padding: 15px; text-align: center; }
+           .hero { text-align: center; padding: 50px; background-color: #ffffff; }
+           .tabs { display: flex; justify-content: center; margin: 20px; }
+           .tab-button { background: none; border: 1px solid #4CAF50; padding: 10px 20px; margin: 0 5px; cursor: pointer; }
+           .tab-content { padding: 20px; max-width: 800px; margin: auto; }
+           form { display: flex; flex-direction: column; }
+           input, textarea, button { margin: 10px 0; padding: 10px; border: 1px solid #ccc; border-radius: 5px; }
+           .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
+           .ai-visual { width: 100%; height: 200px; background-color: #f0f0f0; /* Placeholder for AI-generated animation */ }
+       </style>
+       <script>
+           // Simple JavaScript for tab switching and AI placeholder
+           function openTab(tabName) {
+               document.querySelectorAll('.tab-content').forEach(section => section.style.display = 'none');
+               document.getElementById(tabName).style.display = 'block';
+           }
+           // Ethical AI Simulation: This is a basic placeholder. In production, use an AI API.
+           function generateAIVisual(theme) {
+               const canvas = document.getElementById('aiCanvas');
+               const ctx = canvas.getContext('2d');
+               ctx.fillStyle = theme === 'mental health' ? '#ADD8E6' : '#90EE90';  // Example: Different colors based on theme
+               ctx.fillRect(0, 0, canvas.width, canvas.height);
+               // In a real setup, call an AI API here for dynamic generation.
+           }
+       </script>
+   </head>
+   <body>
+       <header>
+           <h1>The Mask and the Mirror</h1>
+           <p>A Safe Space for Untold Stories and Reflections</p>
+       </header>
+       
+       <div class="hero">
+           <p>Share your confessions anonymously under The Mask, and explore animated reflections in The Mirror. Inspired by Southern Voices in Southern Thailand.</p>
+           <div class="tabs">
+               <button class="tab-button" onclick="openTab('mask')">The Mask</button>
+               <button class="tab-button" onclick="openTab('mirror')">The Mirror</button>
+           </div>
+       </div>
+       
+       <div id="mask" class="tab-content">
+           <h2>The Mask: Confession Dropbox</h2>
+           <p>Submit your story on silence, mental health, identity, or fear. Your anonymity is protected.</p>
+           <form action="https://your-ugc-handler.com" method="POST"> <!-- Replace with a real UGC service like Formspree -->
+               <label for="confession">Your Confession:</label>
+               <textarea id="confession" name="confession" rows="5" required aria-label="Confession text area"></textarea>
+               <label for="tags">Tags (e.g., mental health, identity):</label>
+               <input type="text" id="tags" name="tags" placeholder="Separate with commas">
+               <button type="submit">Submit Anonymously</button>
+           </form>
+           <h3>Recent Confessions</h3>
+           <div class="gallery">
+               <div class="confession-card">
+                   <p>"I've struggled with expressing my identity in a world of fear." - Anonymous</p>
+                   <canvas id="aiCanvas" width="200" height="100" onclick="generateAIVisual('identity')"></canvas>
+               </div>
+           </div>
+       </div>
+       
+       <div id="mirror" class="tab-content" style="display: none;">
+           <h2>The Mirror: Southern Voices Gallery</h2>
+           <p>Explore AI-animated visualizations of the project team and user stories from Southern Thailand.</p>
+           <div class="ai-visual"> <!-- This would be dynamically generated -->
+               <p>Animation of Southern Voices: Click to generate a reflection based on themes.</p>
+               <button onclick="generateAIVisual('mental health')">Generate Visualization</button>
+           </div>
+       </div>
+       
+       <footer>
+           <p>&copy; 2023 The Mask and the Mirror. Built for inclusion and ethical AI.</p>
+           <p><a href="about.html">About</a> | <a href="privacy.html">Privacy Policy</a></p>
+       </footer>
+   </body>
+   </html>
+   
